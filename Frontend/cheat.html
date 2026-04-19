@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ CHEAT CONSOLE — MRC Banque</title>
+    <link rel="stylesheet" href="styles/cheat.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="warning-badge">⚠ RESTRICTED ACCESS ⚠</div>
+            <h1>CHEAT<br>CONSOLE</h1>
+            <p class="subtitle">MRC BANQUE // DEV OVERRIDE MODE <span class="cursor">█</span></p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="panel" data-label="// INJECTION MONÉTAIRE">
+            <label>► SÉLECTION DU COMPTE CIBLE</label>
+            <select id="account-id">
+                <option value="" disabled selected>⏳ Chargement des comptes...</option>
+            </select>
+
+            <label class="presets-label">► MONTANT À INJECTER (€)</label>
+            <div class="presets">
+                <button class="preset-btn" onclick="setAmount(100)">+100</button>
+                <button class="preset-btn" onclick="setAmount(500)">+500</button>
+                <button class="preset-btn" onclick="setAmount(1000)">+1 000</button>
+                <button class="preset-btn" onclick="setAmount(5000)">+5 000</button>
+                <button class="preset-btn" onclick="setAmount(10000)">+10 000</button>
+                <button class="preset-btn" onclick="setAmount(999999)">+∞ JACKPOT</button>
+            </div>
+            <input type="number" id="amount" placeholder="ex: 1000.00" min="0.01" step="0.01">
+
+            <button class="btn-execute" id="cheat-btn" onclick="executeCheat()">
+                ▶ EXÉCUTER L'INJECTION
+            </button>
+
+            <div class="result-card" id="result-card">
+                <div class="amount-big" id="result-amount"></div>
+                <div class="result-meta" id="result-meta"></div>
+            </div>
+        </div>
+
+        <div class="panel" data-label="// SIMULATION DES INTÉRÊTS">
+            <label>► APPLIQUER UN CYCLE D'INTÉRÊTS (+3%)</label>
+            <p class="panel-desc">Déclenche immédiatement un cycle d'intérêts sur tous les Livrets A et Assurances Vie avec un solde positif.</p>
+            <button class="btn-execute btn-interest" id="interest-btn" onclick="simulateInterest()">
+                📈 SIMULER LES INTÉRÊTS
+            </button>
+        </div>
+
+        <div class="panel" data-label="// JOURNAL D'EXÉCUTION">
+            <div class="log-panel" id="log">
+                <div class="log-line dim">[SYSTEM] Console de triche initialisée.</div>
+                <div class="log-line dim">[SYSTEM] En attente de commande...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            ⚠ PAGE DE DÉVELOPPEMENT — NE PAS EXPOSER EN PRODUCTION ⚠
+        </div>
+    </div>
+
+    <script src="scripts/cheat.js"></script>
+</body>
+</html>

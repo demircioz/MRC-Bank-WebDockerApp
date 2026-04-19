@@ -1,0 +1,7 @@
+.vscode
+.idea
+.temp
+.claude
+
+# Données PostgreSQL - ne pas versionner
+Database/database_volume/

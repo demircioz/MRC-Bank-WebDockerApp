@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord — MRC Banque</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1>🏦 MRC Banque</h1>
+            <div class="nav-actions">
+                <div class="nav-user">
+                    <span class="nav-fullname" id="user-fullname">...</span>
+                    <span class="nav-username" id="username-display">...</span>
+                </div>
+                <button id="logout-btn" class="btn-secondary">🚪 Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-text">
+                <h2>👋 Bonjour, <span id="header-firstname">...</span> !</h2>
+                <p>Gérez vos comptes, virements et bénéficiaires en toute sécurité 🔒</p>
+            </div>
+            <div class="header-card-widget">
+                <div class="card-widget-icon">💳</div>
+                <div class="card-widget-info">
+                    <span class="card-widget-label">Votre carte</span>
+                    <span class="card-widget-name">MRC Platinum Card</span>
+                    <span class="card-widget-holder" id="card-holder-name">...</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="iban-banner" class="iban-banner hidden">
+            <span id="iban-banner-text"></span>
+            <button class="btn-copy-iban" onclick="copySelectedIBAN()">📋 Copier l'IBAN</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Comptes Bancaires -->
+            <section class="card accounts-card">
+                <h3>📊 Vos Comptes Bancaires</h3>
+                <div id="accounts-list">
+                    <p class="loading">⏳ Chargement de vos comptes...</p>
+                </div>
+                <button class="btn-add" id="btn-new-account" style="margin-top: 16px;">➕ Ouvrir un nouveau compte</button>
+            </section>
+
+            <!-- Virement Rapide -->
+            <section class="card transfer-card">
+                <h3>💸 Effectuer un virement</h3>
+                <form id="transfer-form">
+                    <label for="compte-source">🏦 De quel compte ?</label>
+                    <select id="compte-source" required>
+                        <option value="" disabled selected>Choisir un compte source</option>
+                    </select>
+
+                    <label for="compte-destinataire">👤 Vers qui ?</label>
+                    <select id="compte-destinataire" required>
+                        <option value="" disabled selected>Choisir un bénéficiaire</option>
+                    </select>
+
+                    <label for="montant-virement">💰 Montant (€)</label>
+                    <input type="number" id="montant-virement" required placeholder="0.00" min="0.01" step="0.01">
+
+                    <label for="motif-virement">📝 Motif du virement</label>
+                    <input type="text" id="motif-virement" placeholder="Ex : 🏠 Loyer" maxlength="100">
+
+                    <button type="submit" class="btn-action">💸 Confirmer le virement</button>
+                </form>
+            </section>
+
+            <!-- Bénéficiaires -->
+            <section class="card beneficiaries-card">
+                <h3>👥 Gérer les bénéficiaires</h3>
+                <button class="btn-add" id="btn-add-beneficiary">➕ Ajouter un bénéficiaire</button>
+                <ul id="beneficiaires-list">
+                    <li><p class="text-muted">👥 Vous n'avez pas encore de bénéficiaire enregistré.</p></li>
+                </ul>
+            </section>
+
+            <!-- Transactions Récentes -->
+            <section class="card transactions-card full-width">
+                <h3 id="transactions-title">📈 Transactions récentes</h3>
+                <div id="transactions-list">
+                    <p class="loading">⏳ Chargement des transactions...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal confirmation virement -->
+    <div id="modal-transfer" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💸 Confirmer le virement</h2>
+                <button type="button" class="modal-close" data-close="modal-transfer">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Récapitulatif du virement :</p>
+                <div style="background-color: #f0f9ff; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <p>🏦 <strong>De :</strong> <span id="confirm-from"></span></p>
+                    <p>👤 <strong>Vers :</strong> <span id="confirm-to"></span></p>
+                    <p>💰 <strong>Montant :</strong> <span id="confirm-amount"></span></p>
+                    <p>📝 <strong>Motif :</strong> <span id="confirm-reason"></span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-modal btn-modal-secondary" data-close="modal-transfer">❌ Annuler</button>
+                <button type="button" class="btn-modal btn-modal-primary" id="confirm-transfer-btn">✅ Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal ajouter bénéficiaire -->
+    <div id="modal-beneficiary" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>👤 Ajouter un bénéficiaire</h2>
+                <button type="button" class="modal-close" data-close="modal-beneficiary">&times;</button>
+            </div>
+            <form id="form-beneficiary">
+                <div class="modal-body">
+                    <label for="bene-name">👤 Nom du bénéficiaire</label>
+                    <input type="text" id="bene-name" required placeholder="Ex : Jean Dupont">
+
+                    <label for="bene-iban">🏦 IBAN</label>
+                    <input type="text" id="bene-iban" required placeholder="FR76..." minlength="27" maxlength="34">
+
+                    <label for="bene-bic">📋 BIC (optionnel)</label>
+                    <input type="text" id="bene-bic" placeholder="SOGEFRPP">
+
+                    <label for="bene-relation">👥 Lien de parenté</label>
+                    <select id="bene-relation">
+                        <option value="Ami(e)">🤝 Ami(e)</option>
+                        <option value="Famille">👨‍👩‍👧 Famille</option>
+                        <option value="Professionnel">💼 Professionnel</option>
+                        <option value="Autre">❓ Autre</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal btn-modal-secondary" data-close="modal-beneficiary">❌ Annuler</button>
+                    <button type="submit" class="btn-modal btn-modal-primary">✅ Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal nouveau compte -->
+    <div id="modal-account" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏦 Ouvrir un nouveau compte</h2>
+                <button type="button" class="modal-close" data-close="modal-account">&times;</button>
+            </div>
+            <form id="form-account">
+                <div class="modal-body">
+                    <label for="account-type">🏷️ Type de compte</label>
+                    <select id="account-type" required>
+                        <option value="" disabled selected>Choisir un type</option>
+                        <option value="Compte Courant">💳 Compte Courant</option>
+                        <option value="Livret A">🐷 Livret A (Épargne)</option>
+                        <option value="Assurance Vie">🛡️ Assurance Vie</option>
+                    </select>
+
+                    <label for="account-description">📝 Description (optionnel)</label>
+                    <input type="text" id="account-description" placeholder="Ex : 🏠 Compte personnel">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal btn-modal-secondary" data-close="modal-account">❌ Annuler</button>
+                    <button type="submit" class="btn-modal btn-modal-primary">✅ Créer le compte</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/utils/api.js"></script>
+    <script src="scripts/utils/ui.js"></script>
+    <script src="scripts/utils/validators.js"></script>
+    <script src="scripts/dashboard/accounts.js"></script>
+    <script src="scripts/dashboard/transfers.js"></script>
+    <script src="scripts/dashboard/beneficiaries.js"></script>
+    <script src="scripts/dashboard/main.js"></script>
+</body>
+</html>

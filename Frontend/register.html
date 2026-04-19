@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription — MRC Banque</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles/register.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🏦 MRC Banque</a>
+            <div class="nav-links">
+                <a href="login.html">🔑 Déjà un compte ?</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="register-container">
+        <div class="register-card">
+            <h1>🎉 Créer un compte</h1>
+            <p class="subtitle">Rejoignez MRC Banque en quelques minutes</p>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label>🎭 Civilité</label>
+                    <input type="hidden" id="civilite" name="civilite" value="">
+                    <div class="civilite-buttons">
+                        <button type="button" class="civilite-btn" onclick="selectCivilite('M.', this)">👨 M.</button>
+                        <button type="button" class="civilite-btn" onclick="selectCivilite('Mme', this)">👩 Mme.</button>
+                    </div>
+                    <p id="civilite-error" class="field-error hidden"></p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstname">✏️ Prénom</label>
+                        <input type="text" id="firstname" name="firstname" placeholder="Jean" required>
+                        <p id="firstname-error" class="field-error hidden"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">✏️ Nom</label>
+                        <input type="text" id="name" name="name" placeholder="Dupont" required>
+                        <p id="name-error" class="field-error hidden"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">👤 Nom d'utilisateur</label>
+                    <input type="text" id="username" name="username" placeholder="jean_dupont" required>
+                    <p id="username-error" class="field-error hidden"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">📧 Adresse email</label>
+                    <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                    <p id="email-error" class="field-error hidden"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔑 Mot de passe</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('password', this)">👁️</button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                        <span id="strengthText">◯ Entrez un mot de passe</span>
+                    </div>
+                    <p id="password-error" class="field-error hidden"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">🔒 Confirmer le mot de passe</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('confirm-password', this)">👁️</button>
+                    </div>
+                    <p id="confirm-password-error" class="field-error hidden"></p>
+                </div>
+
+                <div class="terms">
+                    <label>
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span>✅ J'accepte les <strong>conditions générales</strong> et la <strong>politique de confidentialité</strong> de MRC Banque</span>
+                    </label>
+                    <p id="terms-error" class="field-error hidden"></p>
+                </div>
+
+                <div id="error-message" class="error-message hidden">
+                    <span id="error-text"></span>
+                </div>
+
+                <button type="submit" id="register-btn" class="btn-register">🚀 Créer mon compte</button>
+            </form>
+
+            <p class="login-link">
+                Déjà un compte ? <a href="login.html">🔑 Se connecter</a>
+            </p>
+
+            <div class="home-link">
+                <a href="index.html">← Retour à l'accueil</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/utils/api.js"></script>
+    <script src="scripts/utils/ui.js"></script>
+    <script src="scripts/utils/validators.js"></script>
+    <script src="scripts/auth/register.js"></script>
+</body>
+</html>
